@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Flasscards</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+  <style type="text/tailwindcss">
+    @theme{
+      --spacing: 0.0625rem;
+      --color-bg: #e5f3ff;
+      --color-header: #f0f8ff;
+      --color-header-border: #b0c4de;
+      --color-element: #f0f8ff;
+      --color-element-border: #6494ed;
+      --color-element-active: #bee5f4;
+      --color-element-border-active: #000080;
+      --color-text: #000033;
+      --color-error: #ff0000;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --color-bg: #000e1a;
+        --color-header: #00080f;
+        --color-header-border: #21354f;
+        --color-element: #00080f;
+        --color-element-border: #12429b;
+        --color-element-active: #0b3241;
+        --color-element-border-active: #8080ff;
+        --color-text: #ccd7ff;
+        --color-error: #ff6347;
+      }
+    }
+  </style>
+</head>
+<body class="bg-bg">
+  <div class="p-4">
+    <header class="flex items-center p-10 pl-15 border-3 border-solid border-header-border bg-header m-0 mb-8 h-fit rounded-xl box-border">
+      <img class="bg-transparent inline h-40 rounded-xl" src="icons/flasscards_logo_1.svg" alt="Flasscards logo">
+      <h1 class="bg-transparent inline ml-15 text-text text-3xl font-bold">Flasscards</h1>
+      <button class="bg-transparent ml-auto p-0 h-40 rounded-full">
+        <img class="bg-transparent h-full rounded-full hover:cursor-pointer" src="icons/blank_profile_1.svg" alt="settings">
+      </button>
+    </header>
+    <main>
+      <div class="home">
+        <nav class="flex flex-wrap items-center">
+          <a class="mb-5 h-50 w-fit flex items-center px-5 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mr-10" href="create">Create new</a>
+          <a class="mb-5 h-50 w-fit flex items-center px-5 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mr-10" href="search">Search globally</a>
+          <a class="mb-5 h-50 w-fit flex items-center px-5 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mr-10" href="qr">Scan QR code</a>
+          <a class="mb-5 h-50 w-fit flex items-center px-5 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mr-0" href="import">Import from quizlet</a>
+        </nav>
+        <div class="mt-12 flex items-center h-50">
+          <h2 class="pr-15 text-text text-2xl font-bold">History:</h2>
+          <label class="bg-element border-3 border-solid rounded-xl border-element-border flex items-center w-full h-full pl-10 focus-within:border-element-border-active hover:cursor-text">
+            <input class="bg-transparent rounded-xl w-full self-center h-full focus:outline-none text-text" type="text" placeholder="Search...">
+            <img class="bg-transparent self-center inline h-1/2 mr-15 w-fit fill-text" src="icons/magnifying_glass_1.svg" alt="">
+          </label>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
