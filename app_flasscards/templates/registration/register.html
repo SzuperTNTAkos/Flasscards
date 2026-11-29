@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<body class="bg-bg">
+    <main class="p-4">
+        {% if form.errors %}
+            <p class="text-text">Your username or password was incorrect. Please try again.</p>
+        {% endif %}
+
+        {% if next %}
+            {% if user.is_authenticated %}
+                <p>You need to log in to see this page.</p>
+            {% endif %}
+        {% endif %}
+
+            {% csrf_token %}
+        <form method="POST">
+            <div class="grid justify-center">
+                {% for field in form %}
+                    <label class="text-text">
+                        {{ field.label }}
+                    </label>
+                    <div class="focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center h-full pl-10 focus:border-element-border-active text-text py-4">
+                        {{ field }}
+                    </div>
+                    {% if field.help_text %}
+                        <p class="text-xs text-text">{{ field.help_text }}</p>
+                    {% endif %}
+                    
+                    {% if field.errors %}
+                        <p class="text-xs text-error">{{ field.errors.0 }}</p>
+                    {% endif %}
+                {% endfor %}
+                <button type="submit">
+                    submit
+                </button>
+            </div>
+        </form>
+    </main>
+</body>
+
+{% endblock %}

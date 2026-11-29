@@ -16,12 +16,13 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from app_flasscards.views import home_view, create_view
+from app_flasscards.views import home_view, create_view, register_view
 from django.contrib.auth import views
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
-    path('', home_view),
-    path('create/', create_view),
-    path('login/', views.LoginView.as_view(template_name='registration/login.html'), name='login')
+    path('admin/', admin.site.urls, name='admin'),
+    path('', home_view, name='home'),
+    path('create/', create_view, name='create'),
+    path('login/', views.LoginView.as_view(template_name='registration/login.html'), name='login'),
+    path('register/', register_view, name='register'),
 ]
