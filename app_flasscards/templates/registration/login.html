@@ -8,6 +8,12 @@
             <p class="text-text">Your username or password was incorrect. Please try again.</p>
         {% endif %}
 
+        {% if next %}
+            {% if user.is_authenticated %}
+                <p>You need to log in to see this page.</p>
+            {% endif %}
+        {% endif %}
+
         <form method="POST" action="{% url 'login' %}" class="grid justify-center">
             {% csrf_token %}
             <label for="id_username" class="text-text">Username:</label>
