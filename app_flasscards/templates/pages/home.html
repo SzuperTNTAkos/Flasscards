@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<body class="bg-bg">
+  <main class="p-4">
+    <div class="home">
+      <nav class="flex flex-wrap items-center">
+        <a class="mb-5 h-50 w-fit flex items-center px-5 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mr-10" href="create">Create new</a>
+        <a class="mb-5 h-50 w-fit flex items-center px-5 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mr-10" href="search">Search globally</a>
+        <a class="mb-5 h-50 w-fit flex items-center px-5 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mr-10" href="qr">Scan QR code</a>
+        <a class="mb-5 h-50 w-fit flex items-center px-5 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mr-0" href="import">Import from quizlet</a>
+      </nav>
+      <div class="mt-12 flex items-center h-50">
+        <h2 class="pr-15 text-text text-2xl font-bold">History:</h2>
+        <label class="bg-element border-3 border-solid rounded-xl border-element-border flex items-center w-full h-full pl-10 focus-within:border-element-border-active hover:cursor-text">
+          <input class="bg-transparent rounded-xl w-full self-center h-full focus:outline-none text-text" type="text" placeholder="Search...">
+          <img class="bg-transparent self-center inline h-1/2 mr-15 w-fit fill-text" src="icons/magnifying_glass_1.svg" alt="">
+        </label>
+      </div>
+    </div>
+  </main>
+</body>
+
+{% endblock %}
