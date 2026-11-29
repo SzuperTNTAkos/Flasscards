@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<body class="bg-bg">
+    <main class="p-4">
+        {% if form.errors %}
+            <p class="text-text">Your username or password was incorrect. Please try again.</p>
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}" class="grid justify-center">
+            {% csrf_token %}
+            <label for="id_username" class="text-text">Felhasználónév:</label>
+            <input type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username" class="focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center h-full pl-10 focus:border-element-border-active text-text py-4">
+
+            <label for="id_password" class="text-text">Jelszó:</label>
+            <input type="password" name="password" autocomplete="current-password" required id="id_password" class="focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center h-full pl-10 focus:border-element-border-active text-text py-4">
+            
+            <button type="submit" class="mb-5 h-50 w-fit flex items-center px-5 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mr-10">Bejelentkezés</button>
+            {% comment %}
+            <a href="{% url 'password_reset' %}">Elfelejtette a jelszavát?</a>
+            {% endcomment %}
+            
+            <input type="hidden" name="next" value="{{ next }}">
+        </form>
+    </main>
+</body>
+
+{% endblock %}

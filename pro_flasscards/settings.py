@@ -24,6 +24,8 @@ SECRET_KEY = 'django-insecure-u-fv42@!%kx=5mc2fws=(#&31n5x2cpc9c36x242ldcs2m9nqt
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
+if DEBUG:
+    AUTH_PASSWORD_VALIDATORS = []
 
 ALLOWED_HOSTS = ['*']
 
@@ -121,3 +123,6 @@ STATIC_URL = 'static/'
 import local_settings
 
 MAILERS = local_settings.MAILERS
+
+LOGOUT_REDIRECT_URL = '/login/'
+LOGIN_REDIRECT_URL = '/'
