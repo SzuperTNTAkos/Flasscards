@@ -41,6 +41,8 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'app_flasscards',
+
+    'widget_tweaks',
 ]
 
 MIDDLEWARE = [

@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+{% load widget_tweaks %}
+
 {% block content %}
 
 <body class="bg-bg">
@@ -18,19 +20,8 @@
         <form method="POST">
             <div class="grid justify-center">
                 {% for field in form %}
-                    <label class="text-text">
-                        {{ field.label }}
-                    </label>
-                    <div class="focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center h-full pl-10 focus:border-element-border-active text-text py-4">
-                        {{ field }}
-                    </div>
-                    {% if field.help_text %}
-                        <p class="text-xs text-text">{{ field.help_text }}</p>
-                    {% endif %}
-                    
-                    {% if field.errors %}
-                        <p class="text-xs text-error">{{ field.errors.0 }}</p>
-                    {% endif %}
+                    {% render_field field.label class="text-text" %}
+                    {% render_field field class="text-text" %}
                 {% endfor %}
                 <button type="submit">
                     submit
