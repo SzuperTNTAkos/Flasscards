@@ -8,11 +8,11 @@
     <main class="p-4">
         {% if next %}
             {% if user.is_authenticated %}
-                <p>You need to log in to see this page.</p>
+                <p class="justify-self-center text-error">You need to be logged in to view this page.</p>
             {% endif %}
         {% endif %}
 
-        <div class="grid justify-self-center p-10 border-3 rounded-xl border-element-border bg-element-soft w-[23rem]">
+        <div class="justify-self-center p-10 border-3 rounded-xl border-element-border bg-element-soft w-[23rem]">
             <form method="POST">
             {% csrf_token %}
                 {% for field in form %}
@@ -29,7 +29,7 @@
                 {% if next %}
                     <input type="hidden" name="next" value="{{ next }}">
                 {% endif %}
-                <button type="submit" class="h-fit w-fit flex items-center px-15 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-8 py-5 justify-self-center">
+                <button type="submit" class="h-fit w-fit flex items-center px-15 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-8 py-6 justify-self-center">
                     Sign up
                 </button>
             </form>

@@ -16,7 +16,7 @@ def register_view(request):
         form = UserCreationForm(request.POST)
         if form.is_valid():
             login(request, form.save())
-            return redirect(next)
+            return redirect(next or '/')
     else:
         form = UserCreationForm()
     
