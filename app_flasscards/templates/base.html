@@ -7,16 +7,18 @@
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
   <style type="text/tailwindcss">
     @theme{
-      --spacing: 0.0625rem;
+      --spacing: 1px;
       --color-bg: #e5f3ff;
       --color-header: #f0f8ff;
       --color-header-border: #b0c4de;
       --color-element: #f0f8ff;
+      --color-element-soft: #ebf6ff;
       --color-element-border: #6494ed;
       --color-element-active: #bee5f4;
       --color-element-border-active: #000080;
       --color-text: #000033;
       --color-error: #ff0000;
+      --color-link: #0080ff;
     }
     @media (prefers-color-scheme: dark) {
       :root {
@@ -24,11 +26,13 @@
         --color-header: #00080f;
         --color-header-border: #21354f;
         --color-element: #00080f;
+        --color-element-soft: #000b14;
         --color-element-border: #12429b;
         --color-element-active: #0b3241;
         --color-element-border-active: #8080ff;
         --color-text: #ccd7ff;
         --color-error: #ff6347;
+        --color-link: #0080ff;
       }
     }
   </style>

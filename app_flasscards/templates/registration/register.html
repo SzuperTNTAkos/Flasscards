@@ -6,28 +6,32 @@
 
 <body class="bg-bg">
     <main class="p-4">
-        {% if form.errors %}
-            <p class="text-text">Your username or password was incorrect. Please try again.</p>
-        {% endif %}
-
         {% if next %}
             {% if user.is_authenticated %}
                 <p>You need to log in to see this page.</p>
             {% endif %}
         {% endif %}
 
+        <div class="grid justify-self-center p-10 border-3 rounded-xl border-element-border bg-element-soft w-[23rem]">
+            <form method="POST">
             {% csrf_token %}
-        <form method="POST">
-            <div class="grid justify-center">
                 {% for field in form %}
-                    {% render_field field.label class="text-text" %}
-                    {% render_field field class="text-text" %}
+                <p class="text-text">
+                    {{field.label}}
+                </p>
+                {% render_field field class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4" %}
+                    {% if field.errors %}
+                        <div class="text-xs text-error">
+                            {{ field.errors }}
+                        </div>
+                    {% endif %}
                 {% endfor %}
-                <button type="submit">
-                    submit
+                <button type="submit" class="h-fit w-fit flex items-center px-15 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-8 py-5 justify-self-center">
+                    Sign up
                 </button>
-            </div>
-        </form>
+            </form>
+            <p class="text-xs text-text">Already have an account? <a href="{% url 'login' %}" class="text-link underline">Log in.</a></p>
+        </div>
     </main>
 </body>
 
