@@ -21,3 +21,6 @@ def register_view(request):
         form = UserCreationForm()
     
     return render(request, 'registration/register.html', {'form': form, 'next': next})
+
+def forgot_password_view(request):
+    return render(request, 'registration/resetpassword.html', {})

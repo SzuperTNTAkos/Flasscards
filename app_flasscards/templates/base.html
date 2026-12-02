@@ -37,7 +37,7 @@
     }
   </style>
 </head>
-<body>
+<body class="bg-bg">
     <header class="flex items-center p-10 pl-15 border-3 border-solid border-header-border bg-header m-0 mb-8 h-fit rounded-xl box-border">
       <img class="bg-transparent inline h-40 rounded-xl" src="icons/flasscards_logo_1.svg" alt="Flasscards logo">
       <h1 class="bg-transparent inline ml-15 text-text text-3xl font-bold">Flasscards</h1>
@@ -45,6 +45,8 @@
         <img class="bg-transparent h-full rounded-full hover:cursor-pointer" src="icons/blank_profile_1.svg" alt="settings">
       </button>
     </header>
-    {% block content %}{% endblock %}
+    <main class="p-4">
+      {% block content %}{% endblock %}
+    </main>
 </body>
 </html>

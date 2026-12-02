@@ -16,7 +16,7 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from app_flasscards.views import home_view, create_view, register_view
+from app_flasscards.views import home_view, create_view, register_view, forgot_password_view
 from django.contrib.auth import views
 
 urlpatterns = [
@@ -25,4 +25,5 @@ urlpatterns = [
     path('create/', create_view, name='create'),
     path('login/', views.LoginView.as_view(template_name='registration/login.html'), name='login'),
     path('register/', register_view, name='register'),
+    path('passwordreset/', forgot_password_view, name='forgot_password'),
 ]

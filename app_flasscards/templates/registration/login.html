@@ -2,37 +2,32 @@
 
 {% block content %}
 
-<body class="bg-bg">
-    <main class="p-4">
-        
-        {% if next %}
-        {% if user.is_authenticated %}
-        <p class="justify-self-center text-error">You need to be logged in to view this page.</p>
-        {% endif %}
-        {% endif %}
-        
-        <div class="justify-self-center p-10 border-3 rounded-xl border-element-border bg-element-soft w-[23rem]">
-            <form method="POST" action="{% url 'login' %}">
-                {% csrf_token %}
-                <label for="id_username" class="text-text">Username</label>
-                <input type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4">
-                
-                <label for="id_password" class="text-text">Password</label>
-                <input type="password" name="password" autocomplete="current-password" required id="id_password" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4">
-                
-                {% if form.errors %}
-                    <p class="text-error text-xs">Your username or password was incorrect. Please try again.</p>
-                {% endif %}
+{% if next %}
+{% if user.is_authenticated %}
+<p class="justify-self-center text-error">You need to be logged in to view this page.</p>
+{% endif %}
+{% endif %}
 
-                <a href="{% url 'home' %}" class="text-link text-xs underline">Forgot password?</a>
+<div class="justify-self-center p-10 border-3 rounded-xl border-element-border bg-element-soft w-[23rem]">
+    <form method="POST" action="{% url 'login' %}">
+        {% csrf_token %}
+        <label for="id_username" class="text-text">Username</label>
+        <input type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4">
+        
+        <label for="id_password" class="text-text">Password</label>
+        <input type="password" name="password" autocomplete="current-password" required id="id_password" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4">
+        
+        {% if form.errors %}
+            <p class="text-error text-xs">Your username or password was incorrect. Please try again.</p>
+        {% endif %}
 
-                <button type="submit" class="h-fit w-fit flex items-center px-15 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-8 py-6 justify-self-center">Log in</button>
-                <p class="text-xs text-text">Don't have an account? <a href="{% url 'register' %}{% if next %}?next={{ next }}{% endif %}" class="text-link underline">Register.</a></p>
-                
-                <input type="hidden" name="next" value="{{ next }}">
-            </form>
-        </div>
-    </main>
-</body>
+        <a href="{% url 'home' %}" class="text-link text-xs underline">Forgot password?</a>
+
+        <button type="submit" class="h-fit w-fit flex items-center px-15 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-8 py-6 justify-self-center">Log in</button>
+        <p class="text-xs text-text">Don't have an account? <a href="{% url 'register' %}{% if next %}?next={{ next }}{% endif %}" class="text-link underline">Register.</a></p>
+        
+        <input type="hidden" name="next" value="{{ next }}">
+    </form>
+</div>
 
 {% endblock %}
