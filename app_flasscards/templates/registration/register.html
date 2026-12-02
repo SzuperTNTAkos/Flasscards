@@ -26,11 +26,14 @@
                         </div>
                     {% endif %}
                 {% endfor %}
+                {% if next %}
+                    <input type="hidden" name="next" value="{{ next }}">
+                {% endif %}
                 <button type="submit" class="h-fit w-fit flex items-center px-15 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-8 py-5 justify-self-center">
                     Sign up
                 </button>
             </form>
-            <p class="text-xs text-text">Already have an account? <a href="{% url 'login' %}" class="text-link underline">Log in.</a></p>
+            <p class="text-xs text-text">Already have an account? <a href="{% url 'login' %}{% if next %}?next={{ next }}{% endif %}" class="text-link underline">Log in.</a></p>
         </div>
     </main>
 </body>
