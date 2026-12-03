@@ -28,5 +28,6 @@ urlpatterns = [
     path("logout/", views.LogoutView.as_view(), name="logout"),
     path("password_reset/", views.PasswordResetView.as_view(template_name='password_reset/password_reset.html'), name="password_reset"),
     path("password_reset_done", password_reset_done_view, name='password_reset_done'),
-    path("password_reset_confirm/<uidb64>/<token>", views.PasswordResetCompleteView.as_view(template_name='password_reset/password_reset_confirm.html'), name='password_reset_confirm'),
+    path("password_reset_complete/", views.PasswordResetCompleteView.as_view(template_name='password_reset/password_reset_complete.html'), name='password_reset_complete'),
+    path("password_reset_confirm/<uidb64>/<token>", views.PasswordResetConfirmView.as_view(template_name='password_reset/password_reset_confirm.html'), name='password_reset_confirm')
 ]

@@ -24,8 +24,6 @@ SECRET_KEY = 'django-insecure-u-fv42@!%kx=5mc2fws=(#&31n5x2cpc9c36x242ldcs2m9nqt
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
-if DEBUG:
-    AUTH_PASSWORD_VALIDATORS = []
 
 ALLOWED_HOSTS = ['*']
 
@@ -103,6 +101,8 @@ AUTH_PASSWORD_VALIDATORS = [
         'NAME': 'django.contrib.auth.password_validation.NumericPasswordValidator',
     },
 ]
+if DEBUG:
+    pass#AUTH_PASSWORD_VALIDATORS = []
 
 
 # Internationalization
