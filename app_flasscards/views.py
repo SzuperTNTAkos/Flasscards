@@ -80,5 +80,5 @@ def register_view(request):
         login(request, user)
         return redirect(next or '/')
 
-def forgot_password_view(request):
-    return render(request, 'registration/resetpassword.html', {})
+def password_reset_done_view(request):
+    return render(request, 'password_reset/password_reset_done.html', {})

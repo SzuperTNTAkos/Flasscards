@@ -22,7 +22,7 @@
             <p class="text-error text-xs">Your username or password was incorrect. Please try again.</p>
         {% endif %}
 
-        <a href="{% url 'home' %}" class="text-link text-xs underline">Forgot password?</a>
+        <a href="{% url 'password_reset' %}" class="text-link text-xs underline">Forgot password?</a>
 
         <button type="submit" class="h-fit w-fit flex items-center px-15 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-8 py-6 justify-self-center">Log in</button>
         <p class="text-xs text-text">Don't have an account? <a href="{% url 'register' %}{% if next %}?next={{ next }}{% endif %}" class="text-link underline">Register.</a></p>
