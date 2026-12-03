@@ -127,4 +127,5 @@ import local_settings
 MAILERS = local_settings.MAILERS
 
 LOGOUT_REDIRECT_URL = '/login/'
+LOGIN_URL = '/login/'
 LOGIN_REDIRECT_URL = '/'

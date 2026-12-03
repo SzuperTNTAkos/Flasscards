@@ -4,26 +4,16 @@ from django.contrib import messages
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from django.contrib.auth.models import Group, User
+from django.contrib.auth.decorators import login_required
 
 from validate_email import validate_email
 
+@login_required
 def home_view(request):
     return render(request, 'pages/home.html', {})
 
 def create_view(request):
     return render(request, 'pages/create.html', {})
-
-def register_view_old(request):
-    next = request.GET.get('next') or request.POST.get('next', '')
-    if request.method == 'POST':
-        form = UserCreationForm(request.POST)
-        if form.is_valid():
-            login(request, form.save())
-            return redirect(next or '/')
-    else:
-        form = UserCreationForm()
-    
-    return render(request, 'registration/register.html', {'form': form, 'next': next})
 
 def register_view(request):
     next = request.GET.get('next') or request.POST.get('next', '')

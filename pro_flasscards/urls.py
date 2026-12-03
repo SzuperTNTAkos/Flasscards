@@ -26,4 +26,5 @@ urlpatterns = [
     path('login/', views.LoginView.as_view(template_name='registration/login.html'), name='login'),
     path('register/', register_view, name='register'),
     path('passwordreset/', forgot_password_view, name='forgot_password'),
+    path("logout/", views.LogoutView.as_view(), name="logout"),
 ]
