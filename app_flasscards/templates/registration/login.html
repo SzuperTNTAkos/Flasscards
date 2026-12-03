@@ -9,7 +9,7 @@
 {% endif %}
 
 <div class="justify-self-center p-10 border-3 rounded-xl border-element-border bg-element-soft w-[23rem]">
-    <h2 class="text-text text-2xl font-bold justify-self-center">Login</h1>
+    <h2 class="text-text text-2xl font-bold justify-self-center">Login</h2>
     <form method="POST" action="{% url 'login' %}">
         {% csrf_token %}
         <label for="id_username" class="text-text">Username</label>
