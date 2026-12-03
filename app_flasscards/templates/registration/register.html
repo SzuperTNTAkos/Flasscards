@@ -13,22 +13,24 @@
 <div class="justify-self-center p-10 border-3 rounded-xl border-element-border bg-element-soft w-[23rem]">
     <form method="POST">
     {% csrf_token %}
-        {% for field in form %}
-        <p class="text-text">
-            {{field.label}}
-        </p>
-        {% render_field field class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4" %}
-            {% if field.errors %}
-                <div class="text-xs text-error">
-                    {{ field.errors }}
-                </div>
-            {% endif %}
-        {% endfor %}
-        {% if next %}
-            <input type="hidden" name="next" value="{{ next }}">
-        {% endif %}
+        <label for="id_username" class="text-text">Username</label>
+        <input type="text" name="username" autofocus autocapitalize="none" maxlength="150" required id="id_username" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4">
+        <div class="text-error text-xs mb-10">{{ errors.username|safe }}</div>
+
+        <label for="id_email" class="text-text">Email</label>
+        <input type="text" name="email" autofocus autocapitalize="none" maxlength="150" required id="id_email" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4">
+        <div class="text-error text-xs mb-10">{{ errors.email|safe }}</div>
+
+        <label for="id_password" class="text-text">Password</label>
+        <input type="password" name="password" required id="id_password" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4">
+        <div class="text-error text-xs mb-10">{{ errors.password|safe }}</div>
+
+        <label for="id_password" class="text-text">Password again</label>
+        <input type="password" name="password2" required id="id_password2" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4">
+        <div class="text-error text-xs mb-10">{{ errors.password2|safe }}</div>
+
         <button type="submit" class="h-fit w-fit flex items-center px-15 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-8 py-6 justify-self-center">
-            Sign up
+            Register
         </button>
     </form>
     <p class="text-xs text-text">Already have an account? <a href="{% url 'login' %}{% if next %}?next={{ next }}{% endif %}" class="text-link underline">Log in.</a></p>

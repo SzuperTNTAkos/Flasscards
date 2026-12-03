@@ -12,7 +12,7 @@
     <form method="POST" action="{% url 'login' %}">
         {% csrf_token %}
         <label for="id_username" class="text-text">Username</label>
-        <input type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4">
+        <input type="text" name="username" autofocus autocapitalize="none" autocomplete="username" maxlength="150" required id="id_username" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4 mb-10">
         
         <label for="id_password" class="text-text">Password</label>
         <input type="password" name="password" autocomplete="current-password" required id="id_password" class="w-full focus:outline-none bg-element border-3 border-solid rounded-xl border-element-border flex items-center px-10 focus:border-element-border-active text-text py-4">
