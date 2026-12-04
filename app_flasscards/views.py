@@ -8,13 +8,6 @@ from django.contrib.auth.decorators import login_required
 
 from validate_email import validate_email
 
-@login_required
-def home_view(request):
-    return render(request, 'pages/home.html', {})
-
-def create_view(request):
-    return render(request, 'pages/create.html', {})
-
 def register_view(request):
     next = request.GET.get('next') or request.POST.get('next', '')
 
@@ -82,3 +75,12 @@ def register_view(request):
 
 def password_reset_done_view(request):
     return render(request, 'password_reset/password_reset_done.html', {})
+
+def home_view(request):
+    return render(request, 'pages/home.html', {})
+
+def create_deck_view(request):
+    return render(request, 'pages/create_deck.html', {})
+
+def create_flasscard_view(request):
+    return render(request, 'pages/create_flasscard.html', {})

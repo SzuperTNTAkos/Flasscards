@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2 class="justify-self-center text-text text-2xl font-bold mb-10">Create new deck</h2>
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" placeholder="Enter a name for this set..." class="bg-element border-3 rounded-xl border-element-border mx-[20%] mb-20 w-[60%] h-50 pl-10 border-solid outline-none text-text focus:border-element-border-active">
+    <div class="text-error">{{ ERRORMESSAGE }}</div>
+
+    <div class="flex my-10">
+        <select name="language" required class="w-[20%] h-[inherit] ml-15 px-8 border-element-border rounded-xl border-3 bg-element text-text cursor-pointer appearance-none">
+            <option value="" disabled selected hidden>Select Language</option>
+            <option value="asdf" class="bg-element text-text">asdf</option>
+            <option value="fghj" class="bg-element text-text">fghj</option>
+        </select>
+    <button class="justify-self-center h-fit w-fit flex items-center p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mr-0 hover:cursor-pointer">Done</button>
+</form>
+
+{% endblock %}

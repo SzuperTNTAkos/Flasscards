@@ -16,18 +16,21 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path
-from app_flasscards.views import home_view, create_view, register_view, password_reset_done_view
+from app_flasscards.views import register_view, password_reset_done_view, home_view, create_deck_view, create_flasscard_view
 from django.contrib.auth import views
 
 urlpatterns = [
     path('admin/', admin.site.urls, name='admin'),
-    path('', home_view, name='home'),
-    path('create/', create_view, name='create'),
+    
     path('login/', views.LoginView.as_view(template_name='registration/login.html'), name='login'),
     path('register/', register_view, name='register'),
     path("logout/", views.LogoutView.as_view(), name="logout"),
     path("password_reset/", views.PasswordResetView.as_view(template_name='password_reset/password_reset.html'), name="password_reset"),
     path("password_reset_done", password_reset_done_view, name='password_reset_done'),
     path("password_reset_complete/", views.PasswordResetCompleteView.as_view(template_name='password_reset/password_reset_complete.html'), name='password_reset_complete'),
-    path("password_reset_confirm/<uidb64>/<token>", views.PasswordResetConfirmView.as_view(template_name='password_reset/password_reset_confirm.html'), name='password_reset_confirm')
+    path("password_reset_confirm/<uidb64>/<token>", views.PasswordResetConfirmView.as_view(template_name='password_reset/password_reset_confirm.html'), name='password_reset_confirm'),
+
+    path('', home_view, name='home'),
+    path('create_deck/', create_deck_view, name='create_deck'),
+    path('create_flasscard/', create_flasscard_view, name='create_flasscard')
 ]
