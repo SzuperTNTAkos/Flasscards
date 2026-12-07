@@ -1,3 +1,4 @@
+from app_flasscards.models import Deck
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib import messages
@@ -80,7 +81,31 @@ def home_view(request):
     return render(request, 'pages/home.html', {})
 
 def create_deck_view(request):
-    return render(request, 'pages/create_deck.html', {})
+    if request.method == "GET":
+        return render(request, 'pages/create_deck.html', {})
+    elif request.method == "POST":
+        errors = {
+            'name': [],
+            'native_lang': [],
+            'foreign_lang': [],
+        }
+        error_occured = False
+        for key in ['name', 'native_lang', 'foreign_lang']:
+            if key not in request.POST.keys():
+                errors[key].append('This field is required.')
+                error_occured = True
+
+        name = ''
+        if 'name' in request.POST.keys():
+            name = request.POST['username']
+            if Deck.objects.filter(name=name, owns_deck=request.user).exists():
+                errors['name'].append('You already have a deck with this name')
+        
+        native_lang = ''
+        if 'native_lang' in request.POST.keys():
+            native_lang = request.POST['username']
+            if 
+        
 
 def create_flasscard_view(request):
     return render(request, 'pages/create_flasscard.html', {})
