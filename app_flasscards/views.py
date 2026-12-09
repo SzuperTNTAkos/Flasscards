@@ -1,4 +1,4 @@
-from app_flasscards.models import Deck
+from app_flasscards.models import Deck, Flasscard
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib import messages
@@ -99,12 +99,38 @@ def create_deck_view(request):
         if 'name' in request.POST.keys():
             name = request.POST['username']
             if Deck.objects.filter(name=name, owns_deck=request.user).exists():
-                errors['name'].append('You already have a deck with this name')
+                errors['name'].append('You already have a deck with this name.')
         
         native_lang = ''
         if 'native_lang' in request.POST.keys():
-            native_lang = request.POST['username']
-            if 
+            native_lang = request.POST['native_lang']
+            if not native_lang.name:
+                errors['native_lang'].append('This language does not exist.')
+                error_occured = True
+        
+        foreign_lang = ''
+        if 'foreign_lang' in request.POST.keys():
+            foreign_lang = request.POST['foreign_lang']
+            if not foreign_lang.name:
+                errors['foreign_lang'].append('This language does not exist.')
+                error_occured = True
+
+        if error_occured:
+            parsed_errors = {
+                'email': '',
+                'password': '',
+                'username': '',
+                'password2': '',
+            }
+            for key in errors:
+                if errors[key]:
+                    parsed_errors[key] = f'<ul><li>{'</li><li>'.join(errors[key])}</li></ul>'
+                else:
+                    parsed_errors[key] = ''
+            return render(request, 'registration/register.html', {
+                'errors': parsed_errors,
+            })
+        Flasscard.objects.create
         
 
 def create_flasscard_view(request):
