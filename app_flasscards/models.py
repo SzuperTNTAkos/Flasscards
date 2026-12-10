@@ -19,6 +19,7 @@ class Language(models.Model):
 class Deck(models.Model):
 
     author_id = models.ForeignKey(User, on_delete=models.CASCADE, related_name="owns_deck")
+    name = models.TextField()
     visibility = models.TextField()
     creation_date = models.DateField(auto_now=True)
     native_lang = models.ForeignKey(Language, on_delete=models.DO_NOTHING, related_name="native_lang")

@@ -1,4 +1,4 @@
-from app_flasscards.models import Deck, Flasscard
+from app_flasscards.models import Deck, Flasscard, Language
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib import messages
@@ -82,7 +82,9 @@ def home_view(request):
 
 def create_deck_view(request):
     if request.method == "GET":
-        return render(request, 'pages/create_deck.html', {})
+        return render(request, 'pages/create_deck.html', {
+            'languages': Language.objects.all()
+        })
     elif request.method == "POST":
         errors = {
             'name': [],
@@ -97,23 +99,26 @@ def create_deck_view(request):
 
         name = ''
         if 'name' in request.POST.keys():
-            name = request.POST['username']
-            if Deck.objects.filter(name=name, owns_deck=request.user).exists():
+            name = request.POST['name']
+            if Deck.objects.filter(name=name, author_id=request.user).exists():
                 errors['name'].append('You already have a deck with this name.')
         
         native_lang = ''
         if 'native_lang' in request.POST.keys():
             native_lang = request.POST['native_lang']
-            if not native_lang.name:
+            if not Language.objects.filter(id=native_lang).exists():
                 errors['native_lang'].append('This language does not exist.')
                 error_occured = True
         
         foreign_lang = ''
         if 'foreign_lang' in request.POST.keys():
             foreign_lang = request.POST['foreign_lang']
-            if not foreign_lang.name:
+            if not Language.objects.filter(id=foreign_lang).exists():
                 errors['foreign_lang'].append('This language does not exist.')
                 error_occured = True
+
+        if not request.user.is_authenticated:
+            redirect('/login/?next=create_deck')
 
         if error_occured:
             parsed_errors = {
@@ -127,15 +132,19 @@ def create_deck_view(request):
                     parsed_errors[key] = f'<ul><li>{'</li><li>'.join(errors[key])}</li></ul>'
                 else:
                     parsed_errors[key] = ''
-            return render(request, 'registration/register.html', {
+            return render(request, 'pages/create_deck.html', {
                 'errors': parsed_errors,
+                'languages': Language.objects.all(),
             })
-        Flasscard.objects.create(
-            deck_id = '',
-            native_text = '',
-            foreign_text = '',
+        Deck.objects.create(
+            author_id = request.user,
+            visibility = 'public',
+            native_lang = Language.objects.get(id=native_lang),
+            foreign_lang = Language.objects.get(id=foreign_lang),
         )
-        return redirect('/')
+        return render(request, 'pages/home.html', {})
+
+        # TODO: check if a user already has a deck with the same name
         
 
 def create_flasscard_view(request):
