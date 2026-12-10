@@ -130,7 +130,12 @@ def create_deck_view(request):
             return render(request, 'registration/register.html', {
                 'errors': parsed_errors,
             })
-        Flasscard.objects.create
+        Flasscard.objects.create(
+            deck_id = '',
+            native_text = '',
+            foreign_text = '',
+        )
+        return redirect('/')
         
 
 def create_flasscard_view(request):
