@@ -81,6 +81,7 @@ def password_reset_done_view(request):
 def home_view(request):
     return render(request, 'pages/home.html', {})
 
+@login_required
 def create_deck_view(request):
     if request.method == "GET":
         return render(request, 'pages/create_deck.html', {
@@ -94,7 +95,6 @@ def create_deck_view(request):
         }
         error_occured = False
         for key in ['name', 'native_lang', 'foreign_lang']:
-            print(f'I{request.POST[key]}I')
             if key not in request.POST.keys() or request.POST[key] == '':
                 errors[key].append('This field is required.')
                 error_occured = True
@@ -102,7 +102,10 @@ def create_deck_view(request):
         name = ''
         if 'name' in request.POST.keys():
             name = request.POST['name']
-            if Deck.objects.filter(name=name, author_id=request.user).exists():
+            if len(name) > 150:
+                errors['name'].append('This name is too long.')
+                error_occured = True
+            elif Deck.objects.filter(name=name, author_id=request.user).exists():
                 errors['name'].append('You already have a deck with this name.')
                 error_occured = True
         
@@ -138,15 +141,58 @@ def create_deck_view(request):
                 'errors': parsed_errors,
                 'languages': Language.objects.all().order_by('name'),
             })
-        Deck.objects.create(
+        created_deck = Deck.objects.create(
             author_id = request.user,
             name = name,
             visibility = 'public',
             native_lang = Language.objects.get(id=native_lang),
             foreign_lang = Language.objects.get(id=foreign_lang),
         )
-        return render(request, 'pages/home.html', {})
+        return redirect(f'/create_flasscard/{created_deck.id}')
         
+@login_required
+def create_flasscard_view(request, deck_id):
+    if request.method == 'GET':
+        return render(request, 'pages/create_flasscard.html', {})
+    if request.method == 'POST':
+        errors = {
+            'base': [],
+            'native_text': [],
+            'foreign_text': [],
+        }
+        error_occured = False
+        for key in ['native_text', 'foreign_text']:
+            if key not in request.POST.keys() or request.POST[key] == '':
+                errors[key].append('This field is required.')
+                error_occured = True
+            elif len(request.POST[key]) > 200:
+                errors[key].append('This text is too long.')
+                error_occured = True
+        if not Deck.objects.filter(id=deck_id).exists():
+            errors['base'].append('The deck you were trying to add a flasscard to does not exist.')
+            error_occured = True
+        parsed_errors = {}
+        success = False
+        if error_occured:
+            parsed_errors = {
+                'base': '',
+                'native_text': '',
+                'foreign_text': '',
+            }
+            for key in errors:
+                if errors[key]:
+                    parsed_errors[key] = f'<ul><li>{'</li><li>'.join(errors[key])}</li></ul>'
+                else:
+                    parsed_errors[key] = ''
+        else:
+            Flasscard.objects.create(
+                deck_id=Deck.objects.filter(id=deck_id).get(),
+                native_text = request.POST['native_text'],
+                foreign_text = request.POST['foreign_text'],
+            )
+            success = True
 
-def create_flasscard_view(request):
-    return render(request, 'pages/create_flasscard.html', {})
+        return render(request, 'pages/create_flasscard.html', {
+            'errors': parsed_errors,
+            'success': success,
+        })

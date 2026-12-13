@@ -44,4 +44,4 @@ class Flasscard(models.Model):
         verbose_name_plural = "Flasscards"
 
     def __str__(self):
-        return self.name
+        return self.native_text

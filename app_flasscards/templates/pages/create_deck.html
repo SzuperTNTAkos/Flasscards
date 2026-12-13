@@ -7,7 +7,7 @@
     <form method="POST">
         {% csrf_token %}
         <div class="mx-[20%]">
-            <input type="text" name="name" placeholder="Enter a name for this set..." class="bg-element border-3 rounded-xl border-element-border w-full h-50 pl-10 border-solid outline-none text-text focus:border-element-border-active">
+            <input type="text" name="name" maxlength="150" placeholder="Enter a name for this set..." class="bg-element border-3 rounded-xl border-element-border w-full h-50 pl-10 border-solid outline-none text-text focus:border-element-border-active">
             <div class="text-error mb-20">{{ errors.name|safe }}</div>
         </div>
     

@@ -32,5 +32,5 @@ urlpatterns = [
 
     path('', home_view, name='home'),
     path('create_deck/', create_deck_view, name='create_deck'),
-    path('create_flasscard/', create_flasscard_view, name='create_flasscard')
+    path('create_flasscard/<deck_id>', create_flasscard_view, name='create_flasscard')
 ]
