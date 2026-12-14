@@ -86,7 +86,7 @@ def home_view(request):
             'decks': decks
         })
     if request.method == 'POST':
-        redirect(f'/deck/{request.deck.id}')
+        return redirect(f'/deck/{request.POST['deck_id']}')
 
 @login_required
 def create_deck_view(request):
@@ -203,3 +203,6 @@ def create_flasscard_view(request, deck_id):
             'errors': parsed_errors,
             'success': success,
         })
+
+def deck_view(request, deck_id):
+    return render(request, 'pages/deck.html', {})
