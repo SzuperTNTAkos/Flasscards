@@ -19,6 +19,13 @@
         </label>
       </div>
     </div>
+    {% for deck in decks %}
+      <button type="button" name="submit" class="mb-5 h-fit w-full flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10">
+        <p>{{ deck.name }}</p>
+        <p class="ml-auto">{{ deck.creation_date }}</p>
+        <input type="text" value="{{ deck.id }}" hidden>
+      </button>
+    {% endfor %}
   </main>
 </body>
 

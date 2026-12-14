@@ -1,3 +1,4 @@
+from django.core.signals import request_started
 from django.middleware.csrf import _does_token_match
 from app_flasscards.models import Deck, Flasscard, Language
 from django.shortcuts import render, redirect
@@ -79,7 +80,13 @@ def password_reset_done_view(request):
     return render(request, 'password_reset/password_reset_done.html', {})
 
 def home_view(request):
-    return render(request, 'pages/home.html', {})
+    if request.method == 'GET':
+        decks = Deck.objects.filter(author_id=request.user).all()
+        return render(request, 'pages/home.html', {
+            'decks': decks
+        })
+    if request.method == 'POST':
+        redirect(f'/deck/{request.deck.id}')
 
 @login_required
 def create_deck_view(request):
