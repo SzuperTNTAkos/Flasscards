@@ -8,6 +8,7 @@ from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth import login
 from django.contrib.auth.models import Group, User
 from django.contrib.auth.decorators import login_required
+from django.db.models import Q
 
 from validate_email import validate_email
 
@@ -178,6 +179,11 @@ def create_flasscard_view(request, deck_id):
         if not Deck.objects.filter(id=deck_id).exists():
             errors['base'].append('The deck you were trying to add a flasscard to does not exist.')
             error_occured = True
+        native_text = request.POST['native_text']
+        foreign_text = request.POST['foreign_text']
+        if Flasscard.objects.filter(deck_id_id=deck_id, native_text=native_text, foreign_text=foreign_text):
+            errors['base'].append('The exact same card has already been created in this deck.')
+            error_occured = True
         parsed_errors = {}
         success = False
         if error_occured:
@@ -194,8 +200,8 @@ def create_flasscard_view(request, deck_id):
         else:
             Flasscard.objects.create(
                 deck_id=Deck.objects.filter(id=deck_id).get(),
-                native_text = request.POST['native_text'],
-                foreign_text = request.POST['foreign_text'],
+                native_text = native_text,
+                foreign_text = foreign_text,
             )
             success = True
 
@@ -205,4 +211,8 @@ def create_flasscard_view(request, deck_id):
         })
 
 def deck_view(request, deck_id):
-    return render(request, 'pages/deck.html', {})
+    deck = Deck.objects.filter(id=deck_id).get()
+    if ((deck.visibility == 'public') or (deck.author_id == request.user)):
+        return render(request, 'pages/deck.html', {
+            'flasscards': list(Flasscard.objects.filter(deck_id=deck).values())
+        })
