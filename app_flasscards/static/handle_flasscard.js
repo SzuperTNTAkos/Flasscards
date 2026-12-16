@@ -14,8 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
     flasscard_text.innerText = currcard.native_text
 })
 
-function HandleFlasscard() {
-    console.log(buffer)
+function FlipFlasscard() {
     if (buffer) {
         const currcard = buffer[0]
         flasscard_text.innerText = currcard.native_text
@@ -26,6 +25,16 @@ function HandleFlasscard() {
             flasscard_text.innerText = currcard.foreign_text
         }
         flipped = !flipped
+    }
+}
+
+function ReportStatus(know) {
+    const currflasscard = buffer.shift()
+    if (know) {
+        buffer.push(flasscards.pop())
+    }
+    else {
+        buffer.push(currflasscard)
     }
 }
 

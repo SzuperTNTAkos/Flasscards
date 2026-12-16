@@ -6,8 +6,14 @@
 
 {{ flasscards|json_script:"flasscards-json" }}
 
-<div class="mx-auto h-[calc(100%-5px)] w-[35rem] border-element-border rounded-xl border-3 bg-element-soft h-full" onclick="HandleFlasscard()">
-    <p id="flasscard-text" class="text-text"></p>
+<div class="flex flex-col h-full">
+    <div class="mx-auto h-[calc(100%-5px)] w-[35rem] border-element-border rounded-xl border-3 bg-element-soft" onclick="FlipFlasscard()">
+        <p id="flasscard-text" class="text-text"></p>
+    </div>
+    <div class="flex flex-row justify-center">
+        <button onclick="ReportStatus(know=false)" class="h-fit w-fit flex items-center px-15 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-8 py-6 justify-self-center mr-6">Don't know</button>
+        <button onclick="ReportStatus(know=true)" class="h-fit w-fit flex items-center px-15 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-8 py-6 justify-self-center">Know</button>
+    </div>
 </div>
 <script src="{% static 'handle_flasscard.js' %}"></script>
 
