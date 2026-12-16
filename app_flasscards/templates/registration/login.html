@@ -4,11 +4,13 @@
 
 {% if next %}
 {% if user.is_authenticated %}
-<p class="justify-self-center text-error">You need to be logged in to view this page.</p>
+<div class="grid">
+    <p class="justify-self-center text-error">You need to be logged in to view this page.</p>
+</div>
 {% endif %}
 {% endif %}
 
-<div class="justify-self-center p-10 border-3 rounded-xl border-element-border bg-element-soft w-[23rem] grid">
+<div class="mx-auto p-10 border-3 rounded-xl border-element-border bg-element-soft w-[23rem] grid">
     <h2 class="text-text text-2xl font-bold justify-self-center">Login</h2>
     <form method="POST" action="{% url 'login' %}">
         {% csrf_token %}
