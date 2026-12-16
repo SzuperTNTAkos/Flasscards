@@ -6,7 +6,7 @@
 
 {{ flasscards|json_script:"flasscards-json" }}
 
-<div class="justify-self-center h-[calc(100%-5px)] w-[35rem] border-element-border rounded-xl border-3 bg-element-soft h-full" onclick="HandleFlasscard()">
+<div class="mx-auto h-[calc(100%-5px)] w-[35rem] border-element-border rounded-xl border-3 bg-element-soft h-full" onclick="HandleFlasscard()">
     <p id="flasscard-text" class="text-text"></p>
 </div>
 <script src="{% static 'handle_flasscard.js' %}"></script>
