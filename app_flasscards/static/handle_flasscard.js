@@ -40,6 +40,7 @@ function ReportStatus(know) {
     }
     if (buffer.length > 0) {
         flasscard_text.innerText = buffer[0].native_text
+        flipped = false
     }
     else {
         const home_url = new URL('/', window.location.origin)
