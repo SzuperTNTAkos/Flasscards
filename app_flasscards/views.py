@@ -237,8 +237,11 @@ def view_deck_view(request, deck_id):
 def edit_flasscard_view(request, flasscard_id):
     flasscard = Flasscard.objects.filter(id=flasscard_id).get()
     if flasscard.deck_id.author_id == request.user:
-        return render(request, 'pages/create_flasscard.html', {
-            'native_text': flasscard.native_text,
-            'foreign_text': flasscard.foreign_text,
-            'edit': True
-        })
+        if request.method == 'GET':
+            return render(request, 'pages/create_flasscard.html', {
+                'native_text': flasscard.native_text,
+                'foreign_text': flasscard.foreign_text,
+                'edit': True
+            })
+        if request.method == 'POST':
+            pass

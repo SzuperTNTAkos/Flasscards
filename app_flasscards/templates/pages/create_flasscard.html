@@ -27,7 +27,7 @@
                 {{ errors.foreign_text|safe }}
             </div>
 
-            <button class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Add flasscard</button>
+            <button class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">{% if edit %}Edit{% else %}Add{% endif %} flasscard</button>
             <a href={% url 'home' %} class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Finish</a>
         </div>
     </form>
