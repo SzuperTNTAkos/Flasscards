@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 
+{% load static %}
+
 {% block content %}
 
 <body class="bg-bg">
@@ -15,7 +17,7 @@
         <h2 class="pr-15 text-text text-2xl font-bold">History:</h2>
         <label class="bg-element border-3 border-solid rounded-xl border-element-border flex items-center w-full h-full pl-10 focus-within:border-element-border-active hover:cursor-text">
           <input class="bg-transparent rounded-xl w-full self-center h-full focus:outline-none text-text" type="text" placeholder="Search...">
-          <img class="bg-transparent self-center inline h-1/2 mr-15 w-fit fill-text" src="icons/magnifying_glass_1.svg" alt="">
+          <img class="bg-transparent self-center inline h-1/2 mr-15 w-fit fill-text dark:invert-80" src={% static "icons/magnifying_glass_1.svg" %} alt="">
         </label>
       </div>
     </div>
