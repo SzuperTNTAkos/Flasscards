@@ -102,7 +102,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 if DEBUG:
-    pass#AUTH_PASSWORD_VALIDATORS = []
+    AUTH_PASSWORD_VALIDATORS = []
 
 
 # Internationalization

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% block content %}
+
+<form method="POST">
+    {% csrf_token %}
+    <button class="mb-5 h-50 w-fit flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">
+        Start studying
+    </button>
+    <input type="hidden" name="action" value="study">
+</form>
+
+{% for flasscard in flasscards %}
+    <form method="POST">
+        {% csrf_token %}
+        <button class="mb-5 h-50 w-full flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">
+            <p>{{ flasscard.native_text }}</p>
+            {% if owns_deck %}
+                <img src={% static "icons/pencil_1.svg" %} alt="" class="bg-transparent self-center inline h-1/2 w-fit fill-text dark:invert-80 ml-10">
+            {% endif %}
+        </button>
+        <input type="hidden" name="flasscard_id" value="{{ flasscard.id }}">
+        <input type="hidden" name="action" value="edit">
+    </form>
+{% endfor %}
+
+{% endblock %}

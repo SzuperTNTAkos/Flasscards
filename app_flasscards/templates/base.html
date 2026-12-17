@@ -41,8 +41,10 @@
 </head>
 <body class="bg-bg h-dvh flex flex-col justify-start">
     <header class="flex items-center p-10 pl-15 border-3 border-solid border-header-border bg-header m-0 mb-8 h-fit rounded-xl box-border">
-      <img class="bg-transparent inline h-40 rounded-xl" src={% static "img/flasscards_logo_1.svg" %} alt="Flasscards logo">
-      <h1 class="bg-transparent inline ml-15 text-text text-3xl font-bold">Flasscards</h1>
+      <a href={% url 'home' %} class="flex">
+        <img class="bg-transparent inline h-40 rounded-xl" src={% static "img/flasscards_logo_1.svg" %} alt="Flasscards logo">
+        <h1 class="bg-transparent inline ml-15 text-text text-3xl font-bold">Flasscards</h1>
+      </a>
       <form action="{% url 'logout' %}" method="POST" class="ml-20">
         {% csrf_token %}
         <button type="submit" class="text-text underline">Log out</button>

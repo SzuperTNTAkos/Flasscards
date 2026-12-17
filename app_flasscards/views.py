@@ -87,7 +87,7 @@ def home_view(request):
             'decks': decks
         })
     if request.method == 'POST':
-        return redirect(f'/deck/{request.POST['deck_id']}')
+        return redirect(f'/view_deck/{request.POST['deck_id']}')
 
 @login_required
 def create_deck_view(request):
@@ -161,7 +161,9 @@ def create_deck_view(request):
 @login_required
 def create_flasscard_view(request, deck_id):
     if request.method == 'GET':
-        return render(request, 'pages/create_flasscard.html', {})
+        return render(request, 'pages/create_flasscard.html', {
+            'edit': False
+        })
     if request.method == 'POST':
         errors = {
             'base': [],
@@ -215,4 +217,28 @@ def deck_view(request, deck_id):
     if ((deck.visibility == 'public') or (deck.author_id == request.user)):
         return render(request, 'pages/deck.html', {
             'flasscards': list(Flasscard.objects.filter(deck_id=deck).values())
+        })
+
+def view_deck_view(request, deck_id):
+    if request.method == 'GET':
+        deck = Deck.objects.filter(id=deck_id).get()
+        if ((deck.visibility == 'public') or (deck.author_id == request.user)):
+            return render(request, 'pages/view_deck.html', {
+                'flasscards': list(Flasscard.objects.filter(deck_id=deck).values()),
+                'owns_deck': deck.author_id == request.user
+            })
+    if request.method == 'POST':
+        if request.POST['action'] == 'study':
+            return redirect(f'/deck/{deck_id}')
+        if request.POST['action'] == 'edit':
+            return redirect(f'/edit_flasscard/{request.POST['flasscard_id']}')
+
+@login_required
+def edit_flasscard_view(request, flasscard_id):
+    flasscard = Flasscard.objects.filter(id=flasscard_id).get()
+    if flasscard.deck_id.author_id == request.user:
+        return render(request, 'pages/create_flasscard.html', {
+            'native_text': flasscard.native_text,
+            'foreign_text': flasscard.foreign_text,
+            'edit': True
         })
