@@ -244,4 +244,10 @@ def edit_flasscard_view(request, flasscard_id):
                 'edit': True
             })
         if request.method == 'POST':
-            pass
+            if request.POST['action_is_edit']:
+                flasscard.native_text = request.POST['native_text']
+                flasscard.foreign_text = request.POST['foreign_text']
+                flasscard.save()
+            elif request.POST['action_is_delete']:
+                flasscard.delete()
+            return redirect(f'/view_deck/{flasscard.deck_id_id}')

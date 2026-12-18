@@ -28,11 +28,18 @@
             </div>
 
             <button class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">{% if edit %}Edit{% else %}Add{% endif %} flasscard</button>
+            {% if edit %}
+                <input type="checkbox" checked id="action_is_edit" hidden>
+            {% endif %}
             <a href={% url 'home' %} class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Finish</a>
         </div>
     </form>
     {% if edit %}
-        <p class="text-text">DELETE</p>
+        <form method="POST">
+            {% csrf_token %}
+            <input type="checkbox" checked id="action_is_delete" hidden>
+            <button class="text-text">DELETE</button>
+        </form>
     {% endif %}
 </div>
 
