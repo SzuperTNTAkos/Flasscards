@@ -244,6 +244,7 @@ def edit_flasscard_view(request, flasscard_id):
                 'edit': True
             })
         if request.method == 'POST':
+            return HttpResponse(request.POST['action'])
             if request.POST['action_is_edit']:
                 flasscard.native_text = request.POST['native_text']
                 flasscard.foreign_text = request.POST['foreign_text']

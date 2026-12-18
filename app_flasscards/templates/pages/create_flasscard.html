@@ -16,20 +16,20 @@
                 {% endif %}
             </div>
             <label for="id_native_text" class="text-text">Native text</label>
-            <input id="id_native_text" value={{ native_text }} name="native_text" required class="w-[40em] h-[3em] mr-15 px-8 border-element-border rounded-xl border-3 bg-element text-text outline-none focus:border-element-border-active"></input>
+            <input id="id_native_text" value="{{ native_text }}" name="native_text" required class="w-[40em] h-[3em] mr-15 px-8 border-element-border rounded-xl border-3 bg-element text-text outline-none focus:border-element-border-active"></input>
             <div class="text-error">
                 {{ errors.native_text|safe }}
             </div>
 
             <label for="id_foreign_text" class="text-text">Foreign text</label>
-            <input id="id_foreign_text" value={{ foreign_text }} name="foreign_text" required class="w-[40em] h-[3em] mr-15 px-8 border-element-border rounded-xl border-3 bg-element text-text outline-none focus:border-element-border-active"></input>
+            <input id="id_foreign_text" value="{{ foreign_text }}" name="foreign_text" required class="w-[40em] h-[3em] mr-15 px-8 border-element-border rounded-xl border-3 bg-element text-text outline-none focus:border-element-border-active"></input>
             <div class="text-error">
                 {{ errors.foreign_text|safe }}
             </div>
 
             <button class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">{% if edit %}Edit{% else %}Add{% endif %} flasscard</button>
             {% if edit %}
-                <input type="checkbox" checked id="action_is_edit" hidden>
+                <input type="hidden" name="action" value="edit">
             {% endif %}
             <a href={% url 'home' %} class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Finish</a>
         </div>
@@ -37,7 +37,7 @@
     {% if edit %}
         <form method="POST">
             {% csrf_token %}
-            <input type="checkbox" checked id="action_is_delete" hidden>
+            <input type="hidden" name="action" value="delete">
             <button class="text-text">DELETE</button>
         </form>
     {% endif %}
