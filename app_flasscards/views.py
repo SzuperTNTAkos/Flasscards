@@ -232,6 +232,8 @@ def view_deck_view(request, deck_id):
             return redirect(f'/deck/{deck_id}')
         if request.POST['action'] == 'edit':
             return redirect(f'/edit_flasscard/{request.POST['flasscard_id']}')
+        if request.POST['action'] == 'create':
+            return redirect(f'/create_flasscard/{deck_id}')
 
 @login_required
 def edit_flasscard_view(request, flasscard_id):
@@ -244,11 +246,10 @@ def edit_flasscard_view(request, flasscard_id):
                 'edit': True
             })
         if request.method == 'POST':
-            return HttpResponse(request.POST['action'])
-            if request.POST['action_is_edit']:
+            if request.POST['action'] == 'edit':
                 flasscard.native_text = request.POST['native_text']
                 flasscard.foreign_text = request.POST['foreign_text']
                 flasscard.save()
-            elif request.POST['action_is_delete']:
+            elif request.POST['action'] == 'delete':
                 flasscard.delete()
             return redirect(f'/view_deck/{flasscard.deck_id_id}')

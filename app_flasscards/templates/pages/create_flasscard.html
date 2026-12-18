@@ -6,7 +6,7 @@
     <h2 class="justify-self-center text-text text-2xl font-bold mb-10">Create new deck</h2>
     <form method="POST">
         {% csrf_token %}
-        <div class="grid my-10 justify-center">
+        <div class="grid mt-10 justify-center">
             <div class="text-error">
                 {{ errors.base|safe }}
             </div>
@@ -31,8 +31,10 @@
             {% if edit %}
                 <input type="hidden" name="action" value="edit">
             {% endif %}
-            <a href={% url 'home' %} class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Finish</a>
         </div>
+    </form>
+    <form method="POST" class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">
+        <button class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Finish</button>
     </form>
     {% if edit %}
         <form method="POST">
