@@ -33,14 +33,12 @@
             {% endif %}
         </div>
     </form>
-    <form method="POST" class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">
-        <button class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Finish</button>
-    </form>
+    <a href="{% url "view_deck" deck_id %}" class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">{% if edit %}Cancel{% else %}Finish{% endif %}</a>
     {% if edit %}
-        <form method="POST">
+        <form method="POST" class="justify-self-center">
             {% csrf_token %}
             <input type="hidden" name="action" value="delete">
-            <button class="text-text">DELETE</button>
+            <button class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">DELETE</button>
         </form>
     {% endif %}
 </div>

@@ -162,7 +162,8 @@ def create_deck_view(request):
 def create_flasscard_view(request, deck_id):
     if request.method == 'GET':
         return render(request, 'pages/create_flasscard.html', {
-            'edit': False
+            'edit': False,
+            'deck_id': deck_id
         })
     if request.method == 'POST':
         errors = {
@@ -210,6 +211,8 @@ def create_flasscard_view(request, deck_id):
         return render(request, 'pages/create_flasscard.html', {
             'errors': parsed_errors,
             'success': success,
+            'edit': False,
+            'deck_id': deck_id
         })
 
 def deck_view(request, deck_id):
@@ -243,7 +246,8 @@ def edit_flasscard_view(request, flasscard_id):
             return render(request, 'pages/create_flasscard.html', {
                 'native_text': flasscard.native_text,
                 'foreign_text': flasscard.foreign_text,
-                'edit': True
+                'edit': True,
+                'deck_id': flasscard.deck_id_id
             })
         if request.method == 'POST':
             if request.POST['action'] == 'edit':
