@@ -165,7 +165,7 @@ def create_flasscard_view(request, deck_id):
             'edit': False,
             'deck_id': deck_id
         })
-    if request.method == 'POST':
+    if request.method == 'POST' and Deck.objects.filter(id=deck_id, author_id=request.user).exists(): #TODO This conflicts with line 182!
         errors = {
             'base': [],
             'native_text': [],
