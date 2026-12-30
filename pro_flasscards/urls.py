@@ -37,5 +37,5 @@ urlpatterns = [
     path('deck/<deck_id>', deck_view, name='study_deck'),
     path('edit_flasscard/<flasscard_id>', edit_flasscard_view, name='edit_flasscard'),
 
-    path('account/', account_view, name="account"),
+    path('account/', account_view, name='account'),
 ]
