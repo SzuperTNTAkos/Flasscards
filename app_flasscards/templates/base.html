@@ -50,9 +50,9 @@
         {% csrf_token %}
         <button type="submit" class="text-text underline">Log out</button>
       </form>
-      <button class="bg-transparent ml-auto p-0 h-40 rounded-full">
+      <a href={% url "account" %} class="bg-transparent ml-auto p-0 h-40 rounded-full">
         <img class="bg-transparent h-full rounded-full hover:cursor-pointer" src={% static "img/blank_profile_1.svg" %} alt="settings">
-      </button>
+      </a>
     </header>
     <main class="p-4 flex-col flex-1 items-start w-full">
       {% block content %}{% endblock %}

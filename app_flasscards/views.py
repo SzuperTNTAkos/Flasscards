@@ -261,3 +261,7 @@ def edit_flasscard_view(request, flasscard_id):
             elif request.POST['action'] == 'delete':
                 flasscard.delete()
             return redirect(f'/view_deck/{flasscard.deck_id_id}')
+
+@login_required
+def account_view(request):
+    return render(request, 'account/account.html', {})
