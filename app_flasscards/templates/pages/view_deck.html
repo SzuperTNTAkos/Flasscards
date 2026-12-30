@@ -4,33 +4,36 @@
 
 {% block content %}
 
-<form method="POST">
-    {% csrf_token %}
-    <button class="mb-5 h-50 w-fit flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">
-        Start studying
-    </button>
-    <input type="hidden" name="action" value="study">
-</form>
-<form method="POST">
-    {% csrf_token %}
-    <button class="mb-5 h-50 w-fit flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">
-        Add new flasscard
-    </button>
-    <input type="hidden" name="action" value="create">
-</form>
+<a href={% url "study_deck" deck_id %} class="mb-5 h-50 w-fit flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Start studying</a>
+
+{% if owns_deck %}
+    <a href={% url "create_flasscard" deck_id %} class="mb-5 h-50 w-fit flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Add new flasscard</a>
+{% endif %}
+
+
 
 {% for flasscard in flasscards %}
-    <form method="POST">
-        {% csrf_token %}
-        <button class="mb-5 h-50 w-full flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">
-            <p>{{ flasscard.native_text }}</p>
-            {% if owns_deck %}
-                <img src={% static "icons/pencil_1.svg" %} alt="" class="bg-transparent self-center inline h-1/2 w-fit fill-text dark:invert-80 ml-10">
-            {% endif %}
-        </button>
-        <input type="hidden" name="flasscard_id" value="{{ flasscard.id }}">
-        <input type="hidden" name="action" value="edit">
-    </form>
+
+{% if owns_deck %}
+<a href={% url "edit_flasscard" flasscard.id %} class="mb-5 h-50 w-full flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">
+    <p>{{flasscard.native_text}} - {{flasscard.foreign_text}}</p>
+    {% if owns_deck %}
+    <img src={% static "icons/pencil_1.svg" %} alt="" class="bg-transparent self-center inline h-1/2 w-fit fill-text dark:invert-80 ml-10">
+    {% endif %}
+</a>
+{% else %}
+<p class="mb-5 h-50 w-full flex p-10 rounded-xl bg-element border-element-border border-3 text-text mt-10">{{flasscard.native_text}} - {{flasscard.foreign_text}}</p>
+{% endif %}
 {% endfor %}
+
+{% if owns_deck %}
+<form method="POST">
+    {% csrf_token %}
+    <button class="mb-5 h-50 w-fit flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">
+        DELETE DECK
+    </button>
+    <input type="hidden" name="action" value="delete">
+</form>
+{% endif %}
 
 {% endblock %}
