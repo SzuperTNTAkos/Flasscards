@@ -262,6 +262,7 @@ def user_decks_view(request, user_id):
         return render(request, 'pages/user_decks.html', {
             'decks': list(Deck.objects.filter(author_id_id=user_id).all()),
             'author': user_object.get(),
+            'viewer': request.user,
         })
 
 @login_required
