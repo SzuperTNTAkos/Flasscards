@@ -81,13 +81,7 @@ def password_reset_done_view(request):
     return render(request, 'password_reset/password_reset_done.html', {})
 
 def home_view(request):
-    if request.method == 'GET':
-        decks = Deck.objects.filter(author_id=request.user).all()
-        return render(request, 'pages/home.html', {
-            'decks': decks
-        })
-    if request.method == 'POST':
-        return redirect(f'/view_deck/{request.POST['deck_id']}')
+    return render(request, 'pages/home.html', {})
 
 @login_required
 def create_deck_view(request):
@@ -262,6 +256,16 @@ def edit_flasscard_view(request, flasscard_id):
                 flasscard.delete()
             return redirect(f'/view_deck/{flasscard.deck_id_id}')
 
+def user_decks_view(request, user_id):
+    user_object = User.objects.filter(id=user_id)
+    if user_object.exists():
+        return render(request, 'pages/user_decks.html', {
+            'decks': list(Deck.objects.filter(author_id_id=user_id).all()),
+            'author': user_object.get(),
+        })
+
 @login_required
 def account_view(request):
-    return render(request, 'account/account.html', {})
+    return render(request, 'account/account.html', {
+        'user_id': request.user.id
+    })

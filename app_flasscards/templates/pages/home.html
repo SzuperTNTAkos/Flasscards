@@ -21,16 +21,6 @@
         </label>
       </div>
     </div>
-    {% for deck in decks %}
-    <form method="POST">
-      {% csrf_token %}
-      <button class="mb-5 h-fit w-full flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">
-        <p>{{ deck.name }}</p>
-        <p class="ml-auto">{{ deck.creation_date }}</p>
-      </button>
-      <input type="hidden" name="deck_id" value="{{ deck.id }}">
-    </form>
-    {% endfor %}
   </main>
 </body>
 
