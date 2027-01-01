@@ -107,7 +107,7 @@ def create_deck_view(request):
             if len(name) > 150:
                 errors['name'].append('This name is too long.')
                 error_occured = True
-            elif Deck.objects.filter(name=name, author_id=request.user).exists():
+            elif Deck.objects.filter(name=name, author=request.user).exists():
                 errors['name'].append('You already have a deck with this name.')
                 error_occured = True
         
@@ -144,7 +144,7 @@ def create_deck_view(request):
                 'languages': Language.objects.all().order_by('name'),
             })
         created_deck = Deck.objects.create(
-            author_id = request.user,
+            author = request.user,
             name = name,
             visibility = 'public',
             native_lang = Language.objects.get(id=native_lang),
@@ -173,13 +173,13 @@ def create_flasscard_view(request, deck_id):
             elif len(request.POST[key]) > 200:
                 errors[key].append('This text is too long.')
                 error_occured = True
-        if not Deck.objects.filter(id=deck_id, author_id=request.user).exists():
+        if not Deck.objects.filter(id=deck_id, author=request.user).exists():
             errors['base'].append('This deck does not exist or you have no authority to add a flasscard to it.')
             error_occured = True
         else:
             native_text = request.POST['native_text']
             foreign_text = request.POST['foreign_text']
-            if Flasscard.objects.filter(deck_id_id=deck_id, native_text=native_text, foreign_text=foreign_text):
+            if Flasscard.objects.filter(deck_id=deck_id, native_text=native_text, foreign_text=foreign_text): #deck-id-id
                 errors['base'].append('The exact same card has already been created in this deck.')
                 error_occured = True
             parsed_errors = {}
@@ -197,7 +197,7 @@ def create_flasscard_view(request, deck_id):
                     parsed_errors[key] = ''
         else:
             Flasscard.objects.create(
-                deck_id=Deck.objects.filter(id=deck_id).get(),
+                deck=Deck.objects.filter(id=deck_id).get(),
                 native_text = native_text,
                 foreign_text = foreign_text,
             )
@@ -212,9 +212,9 @@ def create_flasscard_view(request, deck_id):
 
 def deck_view(request, deck_id):
     deck = Deck.objects.filter(id=deck_id).get()
-    if ((deck.visibility == 'public') or (deck.author_id == request.user)):
+    if ((deck.visibility == 'public') or (deck.author == request.user)):
         return render(request, 'pages/deck.html', {
-            'flasscards': list(Flasscard.objects.filter(deck_id=deck).values())
+            'flasscards': list(Flasscard.objects.filter(deck=deck).values())
         })
 
 def view_deck_view(request, deck_id):
@@ -222,17 +222,17 @@ def view_deck_view(request, deck_id):
         deck_object = Deck.objects.filter(id=deck_id)
         if deck_object.exists():
             deck = deck_object.get()
-            if ((deck.visibility == 'public') or (deck.author_id == request.user)):
+            if ((deck.visibility == 'public') or (deck.author == request.user)):
                 return render(request, 'pages/view_deck.html', {
-                    'flasscards': list(Flasscard.objects.filter(deck_id=deck).values()),
-                    'owns_deck': deck.author_id == request.user,
+                    'flasscards': list(Flasscard.objects.filter(deck=deck).values()),
+                    'owns_deck': deck.author == request.user,
                     'deck_id': deck_id
                 })
     if request.method == 'POST':
         if request.POST['action'] == 'study':
             return redirect(f'/deck/{deck_id}')
         if request.POST['action'] == 'delete':
-            deck_object = Deck.objects.filter(id=deck_id, author_id=request.user)
+            deck_object = Deck.objects.filter(id=deck_id, author=request.user)
             if deck_object.exists():
                 deck_object.delete()
                 return redirect('/')
@@ -241,13 +241,13 @@ def view_deck_view(request, deck_id):
 @login_required
 def edit_flasscard_view(request, flasscard_id):
     flasscard = Flasscard.objects.filter(id=flasscard_id).get()
-    if flasscard.deck_id.author_id == request.user:
+    if flasscard.deck.author == request.user:
         if request.method == 'GET':
             return render(request, 'pages/create_flasscard.html', {
                 'native_text': flasscard.native_text,
                 'foreign_text': flasscard.foreign_text,
                 'edit': True,
-                'deck_id': flasscard.deck_id_id
+                'deck_id': flasscard.deck_id
             })
         if request.method == 'POST':
             if request.POST['action'] == 'edit':
@@ -256,13 +256,13 @@ def edit_flasscard_view(request, flasscard_id):
                 flasscard.save()
             elif request.POST['action'] == 'delete':
                 flasscard.delete()
-            return redirect(f'/view_deck/{flasscard.deck_id_id}')
+            return redirect(f'/view_deck/{flasscard.deck_id}')
 
 def user_decks_view(request, user_id):
     user_object = User.objects.filter(id=user_id)
     if user_object.exists():
         return render(request, 'pages/user_decks.html', {
-            'decks': list(Deck.objects.filter(author_id_id=user_id).all()),
+            'decks': list(Deck.objects.filter(author_id=user_id).all()),
             'author': user_object.get(),
             'viewer': request.user,
         })

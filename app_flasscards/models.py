@@ -18,7 +18,7 @@ class Language(models.Model):
 
 class Deck(models.Model):
 
-    author_id = models.ForeignKey(User, on_delete=models.CASCADE, related_name="owns_deck")
+    author = models.ForeignKey(User, on_delete=models.CASCADE, related_name="owns_deck")
     name = models.TextField()
     visibility = models.TextField()
     creation_date = models.DateField(auto_now=True)
@@ -34,7 +34,7 @@ class Deck(models.Model):
 
 class Flasscard(models.Model):
 
-    deck_id = models.ForeignKey(Deck, on_delete=models.CASCADE, related_name='in_deck')
+    deck = models.ForeignKey(Deck, on_delete=models.CASCADE, related_name='in_deck')
     native_text = models.TextField()
     foreign_text = models.TextField()
     imgage = models.ImageField(blank=True)
