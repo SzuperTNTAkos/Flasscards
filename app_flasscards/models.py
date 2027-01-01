@@ -45,3 +45,17 @@ class Flasscard(models.Model):
 
     def __str__(self):
         return self.native_text
+
+class History(models.Model):
+
+    user = models.ForeignKey(User, on_delete=models.CASCADE)
+    deck = models.ForeignKey(Deck, on_delete=models.CASCADE)
+    last_visit = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        verbose_name = "History"
+        verbose_name_plural = "Histories"
+
+    def __str__(self):
+        return self.deck.name
+

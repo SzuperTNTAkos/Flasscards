@@ -1,6 +1,6 @@
 from django.core.signals import request_started
 from django.middleware.csrf import _does_token_match
-from app_flasscards.models import Deck, Flasscard, Language
+from app_flasscards.models import Deck, Flasscard, Language, History
 from django.shortcuts import render, redirect
 from django.http import HttpResponse
 from django.contrib import messages
@@ -81,7 +81,10 @@ def password_reset_done_view(request):
     return render(request, 'password_reset/password_reset_done.html', {})
 
 def home_view(request):
-    return render(request, 'pages/home.html', {})
+    context = {'history': []}
+    if request.user.is_authenticated:
+        context['history']=History.objects.filter(user=request.user).order_by('last_visit')[:25]
+    return render(request, 'pages/home.html', context)
 
 @login_required
 def create_deck_view(request):
@@ -211,8 +214,9 @@ def create_flasscard_view(request, deck_id):
         })
 
 def deck_view(request, deck_id):
-    deck = Deck.objects.filter(id=deck_id).get()
-    if ((deck.visibility == 'public') or (deck.author == request.user)):
+    this_deck = Deck.objects.filter(id=deck_id)
+    if this_deck.filter(Q(author=request.user) | Q(visibility='public')).exists():
+        deck = this_deck.get()
         return render(request, 'pages/deck.html', {
             'flasscards': list(Flasscard.objects.filter(deck=deck).values())
         })
@@ -230,8 +234,12 @@ def view_deck_view(request, deck_id):
                 })
     if request.method == 'POST':
         if request.POST['action'] == 'study':
-            return redirect(f'/deck/{deck_id}')
-        if request.POST['action'] == 'delete':
+            if Deck.objects.filter(Q(id=deck_id) & (Q(author=request.user) | Q(visibility='public'))).exists():
+                deck = Deck.objects.get(id=deck_id)
+                History.objects.get_or_create(user=request.user, deck=deck)
+                return redirect(f'/deck/{deck_id}')
+            else: return redirect('https://http.cat/404')
+        elif request.POST['action'] == 'delete':
             deck_object = Deck.objects.filter(id=deck_id, author=request.user)
             if deck_object.exists():
                 deck_object.delete()
