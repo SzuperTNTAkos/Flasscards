@@ -13,7 +13,7 @@
     
         <div class="grid my-10 justify-center">
             <label for="id_native_lang" class="text-text">Native language</label>
-            <select id="id_native_lang" name="native_lang" required class="w-[20em] h-[3em] mr-15 px-8 border-element-border rounded-xl border-3 bg-element text-text cursor-pointer appearance-none">
+            <select id="id_native_lang" name="native_lang" required class="w-[20em] h-[3em] mr-15 px-8 border-element-border rounded-xl border-3 bg-element text-text cursor-pointer appearance-none focus:outline-none focus:border-element-border-active">
                 <option value="" disabled selected hidden>Select Language</option>
                 {% for option in languages %}
                 <option value="{{ option.id }}" class="bg-element text-text">{{ option.name }}</option>
@@ -21,13 +21,19 @@
             </select>
             <div class="text-error">{{ errors.native_lang|safe }}</div>
             <label for="id_foreign_lang" class="text-text">Foreign language</label>
-            <select id="id_foreign_lang" name="foreign_lang" required class="w-[20em] h-[3em] mr-15 px-8 border-element-border rounded-xl border-3 bg-element text-text cursor-pointer appearance-none">
+            <select id="id_foreign_lang" name="foreign_lang" required class="w-[20em] h-[3em] mr-15 px-8 border-element-border rounded-xl border-3 bg-element text-text cursor-pointer appearance-none focus:outline-none focus:border-element-border-active">
                 <option value="" disabled selected hidden>Select Language</option>
                 {% for option in languages %}
                 <option value="{{ option.id }}" class="bg-element text-text">{{ option.name }}</option>
                 {% endfor %}
             </select>
             <div class="text-error">{{ errors.foreign_lang|safe }}</div>
+            <label for="id_visibility" class="text-text">Visiblity</label>
+            <select name="visibility" id="id_visibility" required class="w-[20em] h-[3em] mr-15 px-8 border-element-border rounded-xl border-3 bg-element text-text cursor-pointer appearance-none focus:outline-none focus:border-element-border-active">
+                <option value="private" selected>Private</option>
+                <option value="public">Public</option>
+            </select>
+            <div class="text-error">{{ errors.visibility|safe }}</div>
             <button class="justify-self-center h-fit w-fit p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Done</button>
         </div>
     </form>

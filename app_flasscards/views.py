@@ -97,9 +97,10 @@ def create_deck_view(request):
             'name': [],
             'native_lang': [],
             'foreign_lang': [],
+            'visibility': [],
         }
         error_occured = False
-        for key in ['name', 'native_lang', 'foreign_lang']:
+        for key in ['name', 'native_lang', 'foreign_lang', 'visibility']:
             if key not in request.POST.keys() or request.POST[key] == '':
                 errors[key].append('This field is required.')
                 error_occured = True
@@ -128,6 +129,13 @@ def create_deck_view(request):
                 errors['foreign_lang'].append('This language does not exist.')
                 error_occured = True
 
+        visibility = ''
+        if 'visibility' in request.POST.keys():
+            visibility = request.POST['visibility']
+            if visibility != 'private' and visibility != 'public':
+                errors['visibility'].append('Visiblity must be either private or public.')
+                error_occured = True
+
         if request.user and not request.user.is_authenticated:
             redirect('/login/?next=create_deck')
 
@@ -149,7 +157,7 @@ def create_deck_view(request):
         created_deck = Deck.objects.create(
             author = request.user,
             name = name,
-            visibility = 'public',
+            visibility = visibility,
             native_lang = Language.objects.get(id=native_lang),
             foreign_lang = Language.objects.get(id=foreign_lang),
         )
@@ -215,7 +223,7 @@ def create_flasscard_view(request, deck_id):
 
 def deck_view(request, deck_id):
     this_deck = Deck.objects.filter(id=deck_id)
-    if this_deck.filter(Q(author=request.user) | Q(visibility='public')).exists():
+    if this_deck.filter(Q(visibility='public') | (Q(author=request.user) if request.user.is_authenticated else Q(pk__isnull=True))).exists():
         deck = this_deck.get()
         return render(request, 'pages/deck.html', {
             'flasscards': list(Flasscard.objects.filter(deck=deck).values())
@@ -234,9 +242,10 @@ def view_deck_view(request, deck_id):
                 })
     if request.method == 'POST':
         if request.POST['action'] == 'study':
-            if Deck.objects.filter(Q(id=deck_id) & (Q(author=request.user) | Q(visibility='public'))).exists():
-                deck = Deck.objects.get(id=deck_id)
-                History.objects.get_or_create(user=request.user, deck=deck)
+            if Deck.objects.filter(Q(id=deck_id) & (Q(visibility='public') | (Q(author=request.user) if request.user.is_authenticated else Q(pk__isnull=True)))).exists():
+                if request.user.is_authenticated:
+                    deck = Deck.objects.get(id=deck_id)
+                    History.objects.get_or_create(user=request.user, deck=deck)
                 return redirect(f'/deck/{deck_id}')
             else: return redirect('https://http.cat/404')
         elif request.POST['action'] == 'delete':
