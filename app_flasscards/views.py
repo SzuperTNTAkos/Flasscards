@@ -83,7 +83,7 @@ def password_reset_done_view(request):
 def home_view(request):
     context = {'history': []}
     if request.user.is_authenticated:
-        context['history']=History.objects.filter(user=request.user).order_by('last_visit')[:25]
+        context['history'] = History.objects.filter(user=request.user, deck__name__icontains=(request.GET.get('search') or '')).order_by('last_visit')[:25]
     return render(request, 'pages/home.html', context)
 
 @login_required
