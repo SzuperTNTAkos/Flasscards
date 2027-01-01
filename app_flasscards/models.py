@@ -49,7 +49,7 @@ class Flasscard(models.Model):
 class History(models.Model):
 
     user = models.ForeignKey(User, on_delete=models.CASCADE)
-    deck = models.ForeignKey(Deck, on_delete=models.CASCADE)
+    deck = models.ForeignKey(Deck, on_delete=models.DO_NOTHING)
     last_visit = models.DateTimeField(auto_now=True)
 
     class Meta:
