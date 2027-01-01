@@ -4,4 +4,8 @@
 
 <a href={% url "user_decks" user_id %} class="text-text">My flasscards</a>
 
+<form action="{% url 'logout' %}" method="POST">
+{% csrf_token %}
+<button type="submit" class="text-text underline">Log out</button>
+</form>
 {% endblock %}

@@ -4,7 +4,11 @@
 
 {% block content %}
 
-<a href={% url "study_deck" deck_id %} class="mb-5 h-50 w-fit flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Start studying</a>
+<form method="POST">
+    {% csrf_token %}
+    <button class="mb-5 h-50 w-fit flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Start studying</button>
+    <input type="hidden" value="study" name="action">
+</form>
 
 {% if owns_deck %}
     <a href={% url "create_flasscard" deck_id %} class="mb-5 h-50 w-fit flex p-10 rounded-xl bg-element border-element-border border-3 hover:border-element-border-active active:bg-element-active text-text mt-10 hover:cursor-pointer">Add new flasscard</a>

@@ -229,6 +229,8 @@ def view_deck_view(request, deck_id):
                     'deck_id': deck_id
                 })
     if request.method == 'POST':
+        if request.POST['action'] == 'study':
+            return redirect(f'/deck/{deck_id}')
         if request.POST['action'] == 'delete':
             deck_object = Deck.objects.filter(id=deck_id, author_id=request.user)
             if deck_object.exists():
